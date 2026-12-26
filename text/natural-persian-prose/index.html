@@ -115,6 +115,92 @@ html{scroll-padding-top:var(--hdr)}
 [data-m=foot-links]>a>span{display:none !important}
 [data-m=foot-nav]{display:none !important}
 }
+@media (min-width:900px){
+[data-m=bk-grid]{grid-template-columns:minmax(0,2fr) minmax(0,3fr) !important;gap:clamp(48px,5.5vw,88px) !important}
+[data-m=bk-cover]{padding:clamp(28px,3vw,52px) !important}
+}
+/* Mobile menu: always in the page but hidden and inert while closed; it unfolds over the content (no layout shift). */
+[data-m=burger]{-webkit-tap-highlight-color:transparent}
+[data-m=burger] svg path{transition:transform .28s cubic-bezier(.2,.7,.2,1),opacity .2s ease;transform-box:view-box}
+[data-m=burger] .mb1{transform-origin:12px 7px}[data-m=burger] .mb3{transform-origin:12px 17px}
+[data-m=burger][aria-expanded=true] .mb1{transform:translateY(5px) rotate(45deg)}
+[data-m=burger][aria-expanded=true] .mb2{opacity:0}
+[data-m=burger][aria-expanded=true] .mb3{transform:translateY(-5px) rotate(-45deg)}
+@media (max-width:820px){
+[data-m=mnav]{position:absolute;top:100%;left:0;right:0;z-index:1;background:var(--ac,#343F4A);box-shadow:0 22px 34px -26px rgba(20,24,28,.55);clip-path:inset(0 0 -60px 0);transition:opacity .28s cubic-bezier(.2,.7,.2,1),transform .28s cubic-bezier(.2,.7,.2,1),clip-path .28s cubic-bezier(.2,.7,.2,1),visibility 0s linear 0s}
+[data-m=mnav][data-open=false]{opacity:0;transform:translateY(-6px);clip-path:inset(0 0 100% 0);visibility:hidden;pointer-events:none;transition:opacity .22s ease,transform .26s cubic-bezier(.4,0,.6,1),clip-path .26s cubic-bezier(.4,0,.6,1),visibility 0s linear .26s}
+}
+@media (prefers-reduced-motion:reduce){[data-m=burger] svg path{transition:none}[data-m=mnav],[data-m=mnav][data-open=false]{transform:none;clip-path:none;transition:opacity .12s linear,visibility 0s linear .12s}[data-m=mnav]:not([data-open=false]){transition:opacity .12s linear}}
+/* ── Book gallery + expanded book view (homepage) ───────────────────── */
+[data-m=bshelf]{--cols:4;--gx:clamp(24px,2.8vw,44px);max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:clamp(48px,5.6vw,84px) var(--gx)}
+[data-m=bshelf]>[data-bx=card]{flex:0 0 calc((100% - (var(--cols) - 1) * var(--gx)) / var(--cols));min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;-webkit-tap-highlight-color:transparent}
+[data-bx=lift]{display:block;width:100%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+[data-bx=thumb]{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;object-position:50% 50%;outline:1px solid rgba(48,44,41,.12);outline-offset:-1px;box-shadow:0 1px 2px rgba(48,44,41,.10),0 26px 44px -26px rgba(48,44,41,.45);background:#ece7de}
+@media (hover:hover){[data-bx=card]:hover [data-bx=lift]{transform:translateY(-6px)}}
+@media (max-width:760px){[data-m=bshelf]{--cols:2;max-width:580px}}
+@media (max-width:560px){[data-m=bshelf]{--cols:2;--gx:18px;row-gap:40px}[data-m=bshelf]>[data-bx=card]{gap:14px}}
+
+[data-bx=layer]{position:fixed;top:var(--bx-top,0px);left:0;right:0;bottom:0;z-index:45}
+[data-bx=backdrop]{position:absolute;inset:0;background-color:var(--bg,#FAF8F4);background-image:var(--grain,none)}
+[data-bx=dialog]{position:absolute;inset:0;overflow:hidden;outline:none}
+[data-bx=grid]{position:relative;display:grid;height:100%;grid-template-columns:clamp(36%,calc((100vh - var(--bx-top,0px)) * var(--ar,.7)),50%) minmax(0,1fr);grid-template-columns:clamp(36%,calc((100dvh - var(--bx-top,0px)) * var(--ar,.7)),50%) minmax(0,1fr)}
+[data-bx=media]{position:relative;height:100%;overflow:hidden}
+[data-bx=panel]{position:absolute;inset:0;background:var(--soft,#f1eee7)}
+[data-bx=media]::after{content:'';position:absolute;z-index:1;top:0;bottom:0;left:0;width:1px;background:rgba(48,44,41,.12);pointer-events:none;opacity:0;transition:opacity .35s ease}
+[data-bx=layer][data-settled] [data-bx=media]::after{opacity:1}
+[data-bx=cover]{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:var(--fp,50% 35%);background:#ece7de var(--fp,50% 35%)/cover no-repeat}
+[data-bx=text]{position:relative;height:100%;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;outline:none;padding:clamp(56px,10vh,112px) clamp(36px,5.5vw,104px) clamp(72px,12vh,128px);box-sizing:border-box}
+[data-bx=head],[data-bx=body],[data-bx=more]{max-width:620px}
+[data-bx=title]{margin:0;font-family:var(--f-display);font-size:clamp(36px,3.7vw,56px);font-weight:700;line-height:1.3;letter-spacing:0;text-wrap:balance;color:#302C29}
+[data-bx=sub]{margin-top:14px;font-size:clamp(16px,1.35vw,18px);line-height:1.85;color:#5f5a54;text-wrap:balance}
+[data-bx=byname]{display:none}
+[data-bx=by]{margin-top:clamp(20px,2.4vh,28px);font-size:16px;font-weight:500;line-height:1.7;color:#302C29}
+[data-bx=rule]{width:56px;height:1px;border:0;background:#302C29;opacity:.35;margin:clamp(36px,5vh,52px) 0}
+[data-bx=body]{display:flex;flex-direction:column;gap:24px}
+[data-bx=tmp]{display:flex;gap:12px;align-items:baseline;padding:10px 14px;border:1px dashed #b4ada1;border-radius:10px;font-size:13px;line-height:1.8;color:#5f5a54}
+[data-bx=tmp] b{flex:none;font-weight:700;font-size:12.5px;color:#302C29;background:#ebe5d8;border-radius:6px;padding:0 9px}
+[data-bx=body] p{margin:0;font-size:17px;line-height:2.05;color:#221F1C;text-wrap:pretty}
+[data-bx=body] p[data-bx=lede]{font-size:clamp(18px,1.5vw,20px);line-height:2;color:#302C29}
+[data-bx=body] p[data-bx=loading]{color:#8a847b;font-size:14px}
+[data-bx=body] h3{margin:16px 0 -6px;font-size:18px;font-weight:700;line-height:1.7;color:#302C29}
+[data-bx=quote]{margin:14px 0;padding:0 24px 0 0;border-right:2px solid rgba(48,44,41,.35)}
+[data-bx=quote] blockquote{margin:0;font-size:clamp(18px,1.55vw,21px);font-weight:500;line-height:1.9;color:#302C29}
+[data-bx=body] figcaption{margin-top:10px;font-size:13px;line-height:1.7;color:#6B7F6A}
+[data-bx=figure],[data-bx=video],[data-bx=ig]{margin:14px 0}
+[data-bx=figure] img{display:block;width:100%;height:auto;background:#efe9dd}
+[data-bx=yt],[data-bx=video] iframe{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;overflow:hidden;background:#2d2a27;padding:0;cursor:pointer}
+[data-bx=yt] img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92;transition:opacity .35s}
+[data-bx=yt]:hover img{opacity:1}
+[data-bx=play]{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:rgba(250,248,244,.94);display:flex;align-items:center;justify-content:center;color:#302C29}
+[data-bx=ig-card]{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:16px 18px;border:1px solid #dcd6cc;border-radius:12px;font-size:14px;font-weight:500}
+[data-bx=ig-card] button{font:inherit;color:#302C29;background:none;border:1px solid rgba(48,44,41,.3);border-radius:8px;padding:6px 14px;cursor:pointer}
+[data-bx=ig-slot]:empty{display:none}
+[data-bx=more]{margin-top:clamp(52px,7vh,72px);display:flex;justify-content:center}
+[data-bx=cta]{box-sizing:border-box;display:inline-flex;gap:12px;align-items:center;min-height:48px;padding:11px 26px;border:1px solid rgba(52,63,74,.42);border-radius:8px;background:transparent;font-size:15px;font-weight:500;line-height:1.5;color:#343F4A;transition:background-color .35s ease,border-color .35s ease,color .35s ease}
+[data-bx=cta] span:last-child{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){[data-bx=cta]:hover{background:rgba(52,63,74,.06);border-color:#343F4A;color:#302C29}[data-bx=cta]:hover span:last-child{transform:translateX(-4px)}}
+[data-bx=close]{position:absolute;z-index:2;top:20px;left:20px;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 14px;margin:0;border:1px solid rgba(48,44,41,.18);border-radius:999px;background:rgba(250,248,244,.94);color:#302C29;font-family:var(--f-body);font-size:14px;font-weight:500;line-height:1;cursor:pointer;transition:background .3s ease,border-color .3s ease;-webkit-tap-highlight-color:transparent}
+[data-bx=close]:hover{background:#fff;border-color:rgba(48,44,41,.4)}
+[data-bx=close]:focus-visible,[data-bx=cta]:focus-visible,[data-bx=yt]:focus-visible,[data-bx=ig-card] :focus-visible{outline:2px solid #4A5A68;outline-offset:3px}
+.bx-flyer{position:fixed;z-index:46;margin:0;padding:0;overflow:hidden;pointer-events:none;background:#ece7de}
+.bx-flyer img{display:block;width:100%;height:100%;object-fit:cover;margin:0}
+@media (max-width:820px){
+[data-bx=dialog]{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+[data-bx=grid]{display:block;height:auto}
+[data-bx=media]::after{top:auto;bottom:0;left:0;right:0;width:auto;height:1px}
+[data-bx=media]{position:sticky;top:0;z-index:1;display:block;padding:0;overflow:hidden;height:min(clamp(96px,calc(27px + 22.7vw),140px),30vh);height:min(clamp(96px,calc(27px + 22.7vw),140px),30svh);height:round(min(clamp(96px,calc(27px + 22.7vw),140px),30svh),1px)}
+[data-bx=cover]{object-position:var(--mfp,50% 50%);background-position:var(--mfp,50% 50%);transform:scale(var(--mz,1));transform-origin:var(--mfp,50% 50%)}
+[data-bx=text]{height:auto;overflow:visible;padding:12px var(--px,20px) calc(64px + env(safe-area-inset-bottom,0px))}
+[data-bx=head]{margin-bottom:22px}
+[data-bx=title]{font-size:24px;line-height:1.45}
+[data-bx=sub],[data-bx=by],[data-bx=rule]{display:none}
+[data-bx=byname]{display:block;margin-top:5px;font-size:14px;font-weight:500;line-height:1.6;color:#6f6962}
+[data-bx=body] p{font-size:16px;line-height:1.95}
+[data-bx=body] p[data-bx=lede]{font-size:17px}
+[data-bx=close]{position:fixed;top:calc(var(--bx-top,0px) + (min(clamp(96px,calc(27px + 22.7vw),140px),30vh) - 44px) / 2);top:calc(var(--bx-top,0px) + (min(clamp(96px,calc(27px + 22.7vw),140px),30svh) - 44px) / 2);left:12px;width:44px;padding:0;justify-content:center;box-shadow:0 2px 10px rgba(48,44,41,.08)}
+[data-bx=close] span{display:none}
+[data-bx=more]{margin-top:44px}
+}
 </style>
 <script>window.__ROUTE="text/natural-persian-prose";</script>
 <script src="books.js" defer></script>
@@ -140,10 +226,22 @@ html{scroll-padding-top:var(--hdr)}
         <a href="https://t.me/arashfarzad" target="_blank" rel="noopener" aria-label="تلگرام" class="scp1" style="display: flex; color: rgb(255, 255, 255); transition: opacity 0.3s;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M21.5 4.2L2.8 11.3c-.9.4-.9 1.1 0 1.4l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.8c.3-1.3-.5-1.9-1.5-1.6z"></path><path d="M7.5 14.2l10-6.3-7.6 7.4"></path></svg></a>
         <a href="mailto:arashfarzad25@gmail.com" aria-label="ایمیل" class="scp1" style="display: flex; color: rgb(255, 255, 255); transition: opacity 0.3s;"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1.5"></rect><path d="M3.5 6l8.5 7 8.5-7"></path></svg></a>
       </div>
-      <button data-m="burger" type="button" aria-label="منو" aria-expanded="false" style="display: none; justify-self: end; align-items: center; justify-content: center; width: 44px; height: 44px; margin: -6px -10px -6px 0px; padding: 0px; background: none; border: 0px; color: rgb(255, 255, 255); cursor: pointer;">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+      <button data-m="burger" type="button" aria-label="منو" aria-expanded="false" aria-controls="mnav" style="display: none; justify-self: end; align-items: center; justify-content: center; width: 44px; height: 44px; margin: -6px -10px -6px 0px; padding: 0px; background: none; border: 0px; color: rgb(255, 255, 255); cursor: pointer;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path class="mb1" d="M4 7h16"></path><path class="mb2" d="M4 12h16"></path><path class="mb3" d="M4 17h16"></path></svg>
       </button>
     </div>
+      <nav data-m="mnav" id="mnav" data-open="false" aria-label="منو" inert="" style="display: none; flex-direction: column; padding: 0 var(--px,20px) 20px; border-top: 1px solid rgba(255, 255, 255, 0.15);">
+          <a href="/" style="display: flex; align-items: center; min-height: 52px; font-size: 16px; font-weight: 500; line-height: 1.5; color: rgb(255, 255, 255); border-bottom: 1px solid rgba(255, 255, 255, 0.12);"><span class="sc-interp">نخست</span></a>
+          <a href="/books/" style="display: flex; align-items: center; min-height: 52px; font-size: 16px; font-weight: 500; line-height: 1.5; color: rgb(255, 255, 255); border-bottom: 1px solid rgba(255, 255, 255, 0.12);"><span class="sc-interp">کتاب‌ها</span></a>
+          <a href="/texts/" style="display: flex; align-items: center; min-height: 52px; font-size: 16px; font-weight: 700; line-height: 1.5; color: rgb(255, 255, 255); border-bottom: 1px solid rgba(255, 255, 255, 0.12);"><span class="sc-interp">متن‌ها</span></a>
+          <a href="/sessions/" style="display: flex; align-items: center; min-height: 52px; font-size: 16px; font-weight: 500; line-height: 1.5; color: rgb(255, 255, 255); border-bottom: 1px solid rgba(255, 255, 255, 0.12);"><span class="sc-interp">نشست‌ها</span></a>
+          <a href="/contact/" style="display: flex; align-items: center; min-height: 52px; font-size: 16px; font-weight: 500; line-height: 1.5; color: rgb(255, 255, 255); border-bottom: 1px solid rgba(255, 255, 255, 0.12);"><span class="sc-interp">تماس</span></a>
+        <div style="display: flex; gap: 8px; margin-top: 12px;">
+          <a href="https://www.instagram.com/arash_farzad_/" target="_blank" rel="noopener" aria-label="اینستاگرام" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: rgb(255, 255, 255);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"></circle></svg></a>
+          <a href="https://t.me/arashfarzad" target="_blank" rel="noopener" aria-label="تلگرام" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: rgb(255, 255, 255);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M21.5 4.2L2.8 11.3c-.9.4-.9 1.1 0 1.4l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.8c.3-1.3-.5-1.9-1.5-1.6z"></path><path d="M7.5 14.2l10-6.3-7.6 7.4"></path></svg></a>
+          <a href="mailto:arashfarzad25@gmail.com" aria-label="ایمیل" style="display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: rgb(255, 255, 255);"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1.5"></rect><path d="M3.5 6l8.5 7 8.5-7"></path></svg></a>
+        </div>
+      </nav>
   </header>
   <main style="overflow-x: clip; will-change: opacity, transform; opacity: 1; transform: none;">
       <article data-m="page" data-screen-label="Text" style="max-width: 760px; margin: 0px auto; padding: clamp(40px,6vw,80px) var(--px,clamp(40px,10vw,112px)) clamp(80px,10vw,140px);">
@@ -237,7 +335,8 @@ html{scroll-padding-top:var(--hdr)}
         <a href="mailto:arashfarzad25@gmail.com" aria-label="ایمیل" dir="ltr" style="display: flex; gap: 10px; align-items: center; color: rgb(255, 255, 255);"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1.5"></rect><path d="M3.5 6l8.5 7 8.5-7"></path></svg><span>arashfarzad25@gmail.com</span></a>
       </div>
     </div>
-  </footer></div></div></div>
+  </footer>
+  </div></div></div>
 <template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#343F4A"/><text x="50" y="62" text-anchor="middle" font-size="34" fill="#ffffff" font-family="Tahoma">آ.ف</text></svg></template>
 <template id="dc-src">
 <helmet>
@@ -338,6 +437,92 @@ html{scroll-padding-top:var(--hdr)}
 [data-m=foot-links]>a>span{display:none !important}
 [data-m=foot-nav]{display:none !important}
 }
+@media (min-width:900px){
+[data-m=bk-grid]{grid-template-columns:minmax(0,2fr) minmax(0,3fr) !important;gap:clamp(48px,5.5vw,88px) !important}
+[data-m=bk-cover]{padding:clamp(28px,3vw,52px) !important}
+}
+/* Mobile menu: always in the page but hidden and inert while closed; it unfolds over the content (no layout shift). */
+[data-m=burger]{-webkit-tap-highlight-color:transparent}
+[data-m=burger] svg path{transition:transform .28s cubic-bezier(.2,.7,.2,1),opacity .2s ease;transform-box:view-box}
+[data-m=burger] .mb1{transform-origin:12px 7px}[data-m=burger] .mb3{transform-origin:12px 17px}
+[data-m=burger][aria-expanded=true] .mb1{transform:translateY(5px) rotate(45deg)}
+[data-m=burger][aria-expanded=true] .mb2{opacity:0}
+[data-m=burger][aria-expanded=true] .mb3{transform:translateY(-5px) rotate(-45deg)}
+@media (max-width:820px){
+[data-m=mnav]{position:absolute;top:100%;left:0;right:0;z-index:1;background:var(--ac,#343F4A);box-shadow:0 22px 34px -26px rgba(20,24,28,.55);clip-path:inset(0 0 -60px 0);transition:opacity .28s cubic-bezier(.2,.7,.2,1),transform .28s cubic-bezier(.2,.7,.2,1),clip-path .28s cubic-bezier(.2,.7,.2,1),visibility 0s linear 0s}
+[data-m=mnav][data-open=false]{opacity:0;transform:translateY(-6px);clip-path:inset(0 0 100% 0);visibility:hidden;pointer-events:none;transition:opacity .22s ease,transform .26s cubic-bezier(.4,0,.6,1),clip-path .26s cubic-bezier(.4,0,.6,1),visibility 0s linear .26s}
+}
+@media (prefers-reduced-motion:reduce){[data-m=burger] svg path{transition:none}[data-m=mnav],[data-m=mnav][data-open=false]{transform:none;clip-path:none;transition:opacity .12s linear,visibility 0s linear .12s}[data-m=mnav]:not([data-open=false]){transition:opacity .12s linear}}
+/* ── Book gallery + expanded book view (homepage) ───────────────────── */
+[data-m=bshelf]{--cols:4;--gx:clamp(24px,2.8vw,44px);max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:clamp(48px,5.6vw,84px) var(--gx)}
+[data-m=bshelf]>[data-bx=card]{flex:0 0 calc((100% - (var(--cols) - 1) * var(--gx)) / var(--cols));min-width:0;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;-webkit-tap-highlight-color:transparent}
+[data-bx=lift]{display:block;width:100%;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+[data-bx=thumb]{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;object-position:50% 50%;outline:1px solid rgba(48,44,41,.12);outline-offset:-1px;box-shadow:0 1px 2px rgba(48,44,41,.10),0 26px 44px -26px rgba(48,44,41,.45);background:#ece7de}
+@media (hover:hover){[data-bx=card]:hover [data-bx=lift]{transform:translateY(-6px)}}
+@media (max-width:760px){[data-m=bshelf]{--cols:2;max-width:580px}}
+@media (max-width:560px){[data-m=bshelf]{--cols:2;--gx:18px;row-gap:40px}[data-m=bshelf]>[data-bx=card]{gap:14px}}
+
+[data-bx=layer]{position:fixed;top:var(--bx-top,0px);left:0;right:0;bottom:0;z-index:45}
+[data-bx=backdrop]{position:absolute;inset:0;background-color:var(--bg,#FAF8F4);background-image:var(--grain,none)}
+[data-bx=dialog]{position:absolute;inset:0;overflow:hidden;outline:none}
+[data-bx=grid]{position:relative;display:grid;height:100%;grid-template-columns:clamp(36%,calc((100vh - var(--bx-top,0px)) * var(--ar,.7)),50%) minmax(0,1fr);grid-template-columns:clamp(36%,calc((100dvh - var(--bx-top,0px)) * var(--ar,.7)),50%) minmax(0,1fr)}
+[data-bx=media]{position:relative;height:100%;overflow:hidden}
+[data-bx=panel]{position:absolute;inset:0;background:var(--soft,#f1eee7)}
+[data-bx=media]::after{content:'';position:absolute;z-index:1;top:0;bottom:0;left:0;width:1px;background:rgba(48,44,41,.12);pointer-events:none;opacity:0;transition:opacity .35s ease}
+[data-bx=layer][data-settled] [data-bx=media]::after{opacity:1}
+[data-bx=cover]{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:var(--fp,50% 35%);background:#ece7de var(--fp,50% 35%)/cover no-repeat}
+[data-bx=text]{position:relative;height:100%;min-width:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;outline:none;padding:clamp(56px,10vh,112px) clamp(36px,5.5vw,104px) clamp(72px,12vh,128px);box-sizing:border-box}
+[data-bx=head],[data-bx=body],[data-bx=more]{max-width:620px}
+[data-bx=title]{margin:0;font-family:var(--f-display);font-size:clamp(36px,3.7vw,56px);font-weight:700;line-height:1.3;letter-spacing:0;text-wrap:balance;color:#302C29}
+[data-bx=sub]{margin-top:14px;font-size:clamp(16px,1.35vw,18px);line-height:1.85;color:#5f5a54;text-wrap:balance}
+[data-bx=byname]{display:none}
+[data-bx=by]{margin-top:clamp(20px,2.4vh,28px);font-size:16px;font-weight:500;line-height:1.7;color:#302C29}
+[data-bx=rule]{width:56px;height:1px;border:0;background:#302C29;opacity:.35;margin:clamp(36px,5vh,52px) 0}
+[data-bx=body]{display:flex;flex-direction:column;gap:24px}
+[data-bx=tmp]{display:flex;gap:12px;align-items:baseline;padding:10px 14px;border:1px dashed #b4ada1;border-radius:10px;font-size:13px;line-height:1.8;color:#5f5a54}
+[data-bx=tmp] b{flex:none;font-weight:700;font-size:12.5px;color:#302C29;background:#ebe5d8;border-radius:6px;padding:0 9px}
+[data-bx=body] p{margin:0;font-size:17px;line-height:2.05;color:#221F1C;text-wrap:pretty}
+[data-bx=body] p[data-bx=lede]{font-size:clamp(18px,1.5vw,20px);line-height:2;color:#302C29}
+[data-bx=body] p[data-bx=loading]{color:#8a847b;font-size:14px}
+[data-bx=body] h3{margin:16px 0 -6px;font-size:18px;font-weight:700;line-height:1.7;color:#302C29}
+[data-bx=quote]{margin:14px 0;padding:0 24px 0 0;border-right:2px solid rgba(48,44,41,.35)}
+[data-bx=quote] blockquote{margin:0;font-size:clamp(18px,1.55vw,21px);font-weight:500;line-height:1.9;color:#302C29}
+[data-bx=body] figcaption{margin-top:10px;font-size:13px;line-height:1.7;color:#6B7F6A}
+[data-bx=figure],[data-bx=video],[data-bx=ig]{margin:14px 0}
+[data-bx=figure] img{display:block;width:100%;height:auto;background:#efe9dd}
+[data-bx=yt],[data-bx=video] iframe{position:relative;display:block;width:100%;aspect-ratio:16/9;border:0;overflow:hidden;background:#2d2a27;padding:0;cursor:pointer}
+[data-bx=yt] img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.92;transition:opacity .35s}
+[data-bx=yt]:hover img{opacity:1}
+[data-bx=play]{position:absolute;left:50%;top:50%;width:68px;height:68px;margin:-34px 0 0 -34px;border-radius:50%;background:rgba(250,248,244,.94);display:flex;align-items:center;justify-content:center;color:#302C29}
+[data-bx=ig-card]{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:16px 18px;border:1px solid #dcd6cc;border-radius:12px;font-size:14px;font-weight:500}
+[data-bx=ig-card] button{font:inherit;color:#302C29;background:none;border:1px solid rgba(48,44,41,.3);border-radius:8px;padding:6px 14px;cursor:pointer}
+[data-bx=ig-slot]:empty{display:none}
+[data-bx=more]{margin-top:clamp(52px,7vh,72px);display:flex;justify-content:center}
+[data-bx=cta]{box-sizing:border-box;display:inline-flex;gap:12px;align-items:center;min-height:48px;padding:11px 26px;border:1px solid rgba(52,63,74,.42);border-radius:8px;background:transparent;font-size:15px;font-weight:500;line-height:1.5;color:#343F4A;transition:background-color .35s ease,border-color .35s ease,color .35s ease}
+[data-bx=cta] span:last-child{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+@media (hover:hover){[data-bx=cta]:hover{background:rgba(52,63,74,.06);border-color:#343F4A;color:#302C29}[data-bx=cta]:hover span:last-child{transform:translateX(-4px)}}
+[data-bx=close]{position:absolute;z-index:2;top:20px;left:20px;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 16px 0 14px;margin:0;border:1px solid rgba(48,44,41,.18);border-radius:999px;background:rgba(250,248,244,.94);color:#302C29;font-family:var(--f-body);font-size:14px;font-weight:500;line-height:1;cursor:pointer;transition:background .3s ease,border-color .3s ease;-webkit-tap-highlight-color:transparent}
+[data-bx=close]:hover{background:#fff;border-color:rgba(48,44,41,.4)}
+[data-bx=close]:focus-visible,[data-bx=cta]:focus-visible,[data-bx=yt]:focus-visible,[data-bx=ig-card] :focus-visible{outline:2px solid #4A5A68;outline-offset:3px}
+.bx-flyer{position:fixed;z-index:46;margin:0;padding:0;overflow:hidden;pointer-events:none;background:#ece7de}
+.bx-flyer img{display:block;width:100%;height:100%;object-fit:cover;margin:0}
+@media (max-width:820px){
+[data-bx=dialog]{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+[data-bx=grid]{display:block;height:auto}
+[data-bx=media]::after{top:auto;bottom:0;left:0;right:0;width:auto;height:1px}
+[data-bx=media]{position:sticky;top:0;z-index:1;display:block;padding:0;overflow:hidden;height:min(clamp(96px,calc(27px + 22.7vw),140px),30vh);height:min(clamp(96px,calc(27px + 22.7vw),140px),30svh);height:round(min(clamp(96px,calc(27px + 22.7vw),140px),30svh),1px)}
+[data-bx=cover]{object-position:var(--mfp,50% 50%);background-position:var(--mfp,50% 50%);transform:scale(var(--mz,1));transform-origin:var(--mfp,50% 50%)}
+[data-bx=text]{height:auto;overflow:visible;padding:12px var(--px,20px) calc(64px + env(safe-area-inset-bottom,0px))}
+[data-bx=head]{margin-bottom:22px}
+[data-bx=title]{font-size:24px;line-height:1.45}
+[data-bx=sub],[data-bx=by],[data-bx=rule]{display:none}
+[data-bx=byname]{display:block;margin-top:5px;font-size:14px;font-weight:500;line-height:1.6;color:#6f6962}
+[data-bx=body] p{font-size:16px;line-height:1.95}
+[data-bx=body] p[data-bx=lede]{font-size:17px}
+[data-bx=close]{position:fixed;top:calc(var(--bx-top,0px) + (min(clamp(96px,calc(27px + 22.7vw),140px),30vh) - 44px) / 2);top:calc(var(--bx-top,0px) + (min(clamp(96px,calc(27px + 22.7vw),140px),30svh) - 44px) / 2);left:12px;width:44px;padding:0;justify-content:center;box-shadow:0 2px 10px rgba(48,44,41,.08)}
+[data-bx=close] span{display:none}
+[data-bx=more]{margin-top:44px}
+}
 </style>
 </helmet>
 <div ref="{{ rootRef }}" data-root="" dir="rtl" style="min-height:100vh;background-color:var(--bg,#FAF8F4);background-image:var(--grain,none);color:#302C29;font-family:var(--f-body,'Farhang2',Tahoma,sans-serif);font-weight:400;transition:background .6s ease">
@@ -357,13 +542,11 @@ html{scroll-padding-top:var(--hdr)}
         <a href="https://t.me/arashfarzad" target="_blank" rel="noopener" aria-label="تلگرام" style="display:flex;color:#ffffff;transition:opacity .3s" style-hover="opacity:.7"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M21.5 4.2L2.8 11.3c-.9.4-.9 1.1 0 1.4l4.7 1.5 1.8 5.6c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.8c.3-1.3-.5-1.9-1.5-1.6z"></path><path d="M7.5 14.2l10-6.3-7.6 7.4"></path></svg></a>
         <a href="mailto:arashfarzad25@gmail.com" aria-label="ایمیل" style="display:flex;color:#ffffff;transition:opacity .3s" style-hover="opacity:.7"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1.5"></rect><path d="M3.5 6l8.5 7 8.5-7"></path></svg></a>
       </div>
-      <button data-m="burger" type="button" onClick="{{ toggleMenu }}" aria-label="منو" aria-expanded="{{ menuExpanded }}" style="display:none;justify-self:end;align-items:center;justify-content:center;width:44px;height:44px;margin:-6px -10px -6px 0;padding:0;background:none;border:0;color:#ffffff;cursor:pointer">
-        <sc-if value="{{ menuClosed }}" hint-placeholder-val="{{ true }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></sc-if>
-        <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"></path></svg></sc-if>
+      <button data-m="burger" type="button" onClick="{{ toggleMenu }}" aria-label="منو" aria-expanded="{{ menuExpanded }}" aria-controls="mnav" style="display:none;justify-self:end;align-items:center;justify-content:center;width:44px;height:44px;margin:-6px -10px -6px 0;padding:0;background:none;border:0;color:#ffffff;cursor:pointer">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path class="mb1" d="M4 7h16"></path><path class="mb2" d="M4 12h16"></path><path class="mb3" d="M4 17h16"></path></svg>
       </button>
     </div>
-    <sc-if value="{{ menuOpen }}" hint-placeholder-val="{{ false }}">
-      <nav data-m="mnav" aria-label="منو" style="display:none;flex-direction:column;padding:0 var(--px,20px) 20px;border-top:1px solid rgba(255,255,255,.15)">
+      <nav data-m="mnav" id="mnav" ref="{{ mnavRef }}" data-open="{{ menuExpanded }}" aria-label="منو" style="display:none;flex-direction:column;padding:0 var(--px,20px) 20px;border-top:1px solid rgba(255,255,255,.15)">
         <sc-for list="{{ nav }}" as="item" hint-placeholder-count="5">
           <a href="{{ item.href }}" onClick="{{ closeMenu }}" style="display:flex;align-items:center;min-height:52px;font-size:16px;font-weight:{{ item.mw }};line-height:1.5;color:#ffffff;border-bottom:1px solid rgba(255,255,255,.12)">{{ item.label }}</a>
         </sc-for>
@@ -373,7 +556,6 @@ html{scroll-padding-top:var(--hdr)}
           <a href="mailto:arashfarzad25@gmail.com" aria-label="ایمیل" style="display:flex;align-items:center;justify-content:center;width:44px;height:44px;color:#ffffff"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="1.5"></rect><path d="M3.5 6l8.5 7 8.5-7"></path></svg></a>
         </div>
       </nav>
-    </sc-if>
   </header>
 
   <main ref="{{ pageRef }}" style="overflow-x:clip;transition:opacity .45s cubic-bezier(.2,.7,.2,1),transform .55s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform">
@@ -395,20 +577,19 @@ html{scroll-padding-top:var(--hdr)}
         </div>
       </section>
       <div style="position:relative;z-index:1;background:var(--soft,#f1eee7)">
-      <section data-m="sec-books" style="max-width:1320px;margin:0 auto;padding:clamp(48px,5.4vw,78px) var(--px,clamp(40px,8vw,112px)) clamp(96px,11vw,160px)">
+      <section data-m="sec-books" style="max-width:1400px;margin:0 auto;padding:clamp(48px,5.4vw,78px) var(--px,clamp(40px,8vw,112px)) clamp(96px,11vw,160px)">
         <div data-m="sec-title" style="display:flex;align-items:center;gap:clamp(20px,3vw,40px);width:100%;margin-bottom:clamp(48px,6vw,80px)">
             <span aria-hidden="true" style="flex:1 1 0;min-width:24px;height:4px;background:linear-gradient(#D8D7CE,#D8D7CE) center/100% 1px no-repeat"></span>
             <a href="/books/" style="flex:0 0 auto;color:#302C29;transition:opacity .3s" style-hover="opacity:.7"><h2 data-role="section-heading" style="margin:0;font-family:var(--f-display);font-size:clamp(26px,2.6vw,32px);font-weight:700;line-height:1.4;text-align:center">کتاب‌ها</h2></a>
             <span aria-hidden="true" style="flex:1 1 0;min-width:24px;height:4px;background:linear-gradient(#D8D7CE,#D8D7CE) center/100% 1px no-repeat"></span>
           </div>
-        <div data-m="bgrid" style="max-width:1040px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:clamp(40px,5vw,72px) clamp(24px,3vw,48px)">
-          <sc-for list="{{ homeBooks }}" as="b" hint-placeholder-count="7">
-            <a data-m="bcard" href="{{ b.href }}" style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px">
-              <div style="width:100%;aspect-ratio:2/3;overflow:hidden;background:#f1eee7;outline:1px solid rgba(48,44,41,.12);outline-offset:-1px;box-shadow:0 1px 2px rgba(48,44,41,.10),0 26px 44px -26px rgba(48,44,41,.45)">
-                <img src="{{ b.cover }}" srcset="{{ b.coverSet }}" sizes="(max-width: 820px) 45vw, 260px" width="{{ b.cw }}" height="{{ b.ch }}" loading="lazy" decoding="async" alt="{{ b.title }}" style="width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.1s cubic-bezier(.2,.7,.2,1)" style-hover="transform:scale(1.04)">
-              </div>
+        <div data-m="bshelf" onPointerOver="{{ bxWarm }}" onFocus="{{ bxWarm }}" onTouchStart="{{ bxWarm }}">
+          <sc-for list="{{ galleryBooks }}" as="b" hint-placeholder-count="4">
+            <a data-m="bcard" data-bx="card" href="{{ b.href }}" onClick="{{ b.open }}" aria-haspopup="dialog">
+              <span data-bx="lift">
+                <img data-bx="thumb" ref="{{ b.thumbRef }}" src="{{ b.cover }}" srcset="{{ b.coverSet }}" sizes="(max-width: 760px) 45vw, 270px" width="{{ b.cw }}" height="{{ b.ch }}" loading="lazy" decoding="async" alt="{{ b.title }}">
+              </span>
               <span data-m="bhook" style="font-size:clamp(16px,1.4vw,17px);font-weight:500;line-height:1.6;color:#302C29;max-width:260px;text-wrap:balance">{{ b.hook }}</span>
-              <span data-link="" style="display:inline-flex;gap:6px;align-items:center;min-height:32px;font-size:14px;font-weight:500;line-height:1.5;margin-top:-12px"><span>بیشتر بخوانید</span><span data-arrow="" aria-hidden="true">←</span></span>
             </a>
           </sc-for>
         </div>
@@ -772,6 +953,51 @@ html{scroll-padding-top:var(--hdr)}
       </div>
     </div>
   </footer>
+  <sc-if value="{{ bxOpen }}" hint-placeholder-val="{{ false }}">
+    <div data-bx="layer" ref="{{ bxLayerRef }}" style="--ar:{{ bxd.ar }};--fp:{{ bxd.focus }};--mfp:{{ bxd.mfocus }};--mz:{{ bxd.mzoom }}">
+      <div data-bx="backdrop" ref="{{ bxBackdropRef }}" aria-hidden="true"></div>
+      <div data-bx="dialog" ref="{{ bxDlgRef }}" role="dialog" aria-modal="true" aria-labelledby="bx-title">
+        <div data-bx="grid">
+          <div data-bx="media" onWheel="{{ bxWheel }}">
+            <div data-bx="panel" ref="{{ bxPanelRef }}" aria-hidden="true"></div>
+            <img data-bx="cover" ref="{{ bxCoverRef }}" src="{{ bxd.cover }}" srcset="{{ bxd.coverSet }}" sizes="(max-width: 820px) 60vw, 50vw" width="{{ bxd.cw }}" height="{{ bxd.ch }}" decoding="async" alt="{{ bxd.title }}">
+            <button data-bx="close" ref="{{ bxCloseRef }}" type="button" onClick="{{ bxClose }}" aria-label="بستن"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg><span>بستن</span></button>
+          </div>
+          <div data-bx="text" ref="{{ bxTextRef }}">
+            <div data-bx="head">
+              <h2 data-bx="title" id="bx-title">{{ bxd.title }}</h2>
+              <sc-if value="{{ bxd.subtitle }}" hint-placeholder-val="{{ true }}"><div data-bx="sub">{{ bxd.subtitle }}</div></sc-if>
+              <sc-if value="{{ bxd.authorLine }}" hint-placeholder-val="{{ true }}"><div data-bx="by">{{ bxd.authorLine }}</div></sc-if>
+              <sc-if value="{{ bxd.authorName }}" hint-placeholder-val="{{ true }}"><div data-bx="byname">{{ bxd.authorName }}</div></sc-if>
+            </div>
+            <hr data-bx="rule">
+            <div data-bx="body">
+              <sc-if value="{{ bxd.loading }}" hint-placeholder-val="{{ false }}"><p data-bx="loading">…</p></sc-if>
+              <sc-if value="{{ bxd.isPlaceholder }}" hint-placeholder-val="{{ true }}"><div data-bx="tmp"><b>متن موقت</b><span>{{ bxd.placeholderNote }}</span></div></sc-if>
+              <sc-for list="{{ bxd.blocks }}" as="bl" hint-placeholder-count="3">
+                <sc-if value="{{ bl.isLede }}" hint-placeholder-val="{{ true }}"><p data-bx="lede">{{ bl.text }}</p></sc-if>
+                <sc-if value="{{ bl.isP }}" hint-placeholder-val="{{ true }}"><p>{{ bl.text }}</p></sc-if>
+                <sc-if value="{{ bl.isH }}" hint-placeholder-val="{{ false }}"><h3>{{ bl.text }}</h3></sc-if>
+                <sc-if value="{{ bl.isQuote }}" hint-placeholder-val="{{ false }}"><figure data-bx="quote"><blockquote>{{ bl.text }}</blockquote><sc-if value="{{ bl.cite }}" hint-placeholder-val="{{ false }}"><figcaption>{{ bl.cite }}</figcaption></sc-if></figure></sc-if>
+                <sc-if value="{{ bl.isImage }}" hint-placeholder-val="{{ false }}"><figure data-bx="figure"><img src="{{ bl.src }}" width="{{ bl.width }}" height="{{ bl.height }}" alt="{{ bl.alt }}" loading="lazy" decoding="async"><sc-if value="{{ bl.caption }}" hint-placeholder-val="{{ false }}"><figcaption>{{ bl.caption }}</figcaption></sc-if></figure></sc-if>
+                <sc-if value="{{ bl.isYouTube }}" hint-placeholder-val="{{ false }}"><figure data-bx="video">
+                  <sc-if value="{{ bl.ytIdle }}" hint-placeholder-val="{{ true }}"><button data-bx="yt" type="button" onClick="{{ bl.play }}" aria-label="{{ bl.ytLabel }}"><img src="{{ bl.ytThumb }}" alt="" loading="lazy" decoding="async"><span data-bx="play" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"></path></svg></span></button></sc-if>
+                  <sc-if value="{{ bl.ytOn }}" hint-placeholder-val="{{ false }}"><iframe src="{{ bl.ytSrc }}" title="{{ bl.ytTitle }}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen=""></iframe></sc-if>
+                  <sc-if value="{{ bl.caption }}" hint-placeholder-val="{{ false }}"><figcaption>{{ bl.caption }}</figcaption></sc-if>
+                </figure></sc-if>
+                <sc-if value="{{ bl.isInstagram }}" hint-placeholder-val="{{ false }}"><figure data-bx="ig">
+                  <div data-bx="ig-slot" ref="{{ bl.igRef }}"></div>
+                  <sc-if value="{{ bl.igIdle }}" hint-placeholder-val="{{ true }}"><div data-bx="ig-card"><a href="{{ bl.igUrl }}" target="_blank" rel="noopener">مشاهده در اینستاگرام ←</a><button type="button" onClick="{{ bl.igLoad }}">نمایش پست در همین صفحه</button></div></sc-if>
+                  <sc-if value="{{ bl.caption }}" hint-placeholder-val="{{ false }}"><figcaption>{{ bl.caption }}</figcaption></sc-if>
+                </figure></sc-if>
+              </sc-for>
+            </div>
+            <div data-bx="more"><a data-bx="cta" href="{{ bxd.href }}"><span>دربارهٔ این کتاب بیشتر بخوانید</span><span aria-hidden="true">←</span></a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </sc-if>
 </div>
 </template>
 <x-dc></x-dc>
@@ -784,6 +1010,23 @@ class Component extends DCLogic {
   jump = (y) => { const go = (v) => { try { window.scrollTo({ top: v, left: 0, behavior: 'instant' }); } catch (e) { window.scrollTo(0, v); } }; go(y || 0); requestAnimationFrame(() => { if (y) go(y); }); };
   toggleMenu = () => this.setState(s => ({ menuOpen: !s.menuOpen }));
   closeMenu = () => { if (this.state.menuOpen) this.setState({ menuOpen: false }); };
+  mnavRef = React.createRef();
+  syncMenu() { const n = this.mnavRef.current; if (n) n.inert = !this.state.menuOpen; }
+  onMenuKey = (e) => {
+    if (!this.state.menuOpen || (e.key !== 'Escape' && e.key !== 'Esc')) return;
+    const r = this.rootRef.current, btn = r && r.querySelector('[data-m=burger]');
+    this.setState({ menuOpen: false });
+    if (btn) { try { btn.focus({ preventScroll: true }); } catch (err) { btn.focus(); } }
+  };
+  onMenuOutside = (e) => {
+    if (!this.state.menuOpen) return;
+    const r = this.rootRef.current, h = r && r.querySelector(':scope > header');
+    if (!h || !e.target || h.contains(e.target)) return;
+    this.setState({ menuOpen: false });
+    // A tap outside only dismisses the menu; it does not also press what lies under it.
+    if (e.type === 'pointerdown') this.menuSwallow = Date.now() + 700;
+  };
+  onMenuSwallow = (e) => { if (this.menuSwallow && Date.now() < this.menuSwallow) { this.menuSwallow = 0; e.preventDefault(); e.stopPropagation(); } };
   onResizeMenu = () => { if (window.innerWidth > 820) this.closeMenu(); };
   goContact = (e) => { if (e && e.preventDefault) e.preventDefault(); const f = this.footerRef.current; if (f) window.scrollTo({ top: f.getBoundingClientRect().top + window.scrollY, behavior: 'smooth' }); };
   rootRef = React.createRef();
@@ -829,6 +1072,7 @@ class Component extends DCLogic {
       this.poll = setInterval(() => { if (window.BOOKS) { clearInterval(this.poll); this.setState({ books: window.BOOKS }); } }, 50);
     }
     this.onHash = (e) => {
+      if (this.bxIsOpen()) this.bxReset();
       const oldH = e && e.oldURL ? (e.oldURL.split('#')[1] || '') : '';
       this.scrollPos[oldH] = this.lastY;
       const newH = (window.location.hash || '').replace(/^#/, '');
@@ -857,12 +1101,276 @@ class Component extends DCLogic {
     window.addEventListener('hashchange', this.onHash);
     window.addEventListener('resize', this.fitHero);
     this.fitHero();
+    document.addEventListener('keydown', this.bxKey);
+    window.addEventListener('resize', this.bxOnResize);
+    window.addEventListener('pagehide', this.bxPageHide);
+    window.addEventListener('pageshow', this.bxPageShow);
+    document.addEventListener('keydown', this.onMenuKey);
+    document.addEventListener('pointerdown', this.onMenuOutside, true);
+    document.addEventListener('focusin', this.onMenuOutside);
+    document.addEventListener('click', this.onMenuSwallow, true);
+    this.syncMenu();
+    if (this.state.route.view === 'home') { const idle = () => (window.requestIdleCallback || ((f) => setTimeout(f, 1)))(() => this.bxWarm(), { timeout: 6000 }); if (document.readyState === 'complete') setTimeout(idle, 2500); else window.addEventListener('load', () => setTimeout(idle, 2500), { once: true }); }
     if (/^#\/?contact/.test(window.location.hash)) setTimeout(this.goContact, 500);
     const el = this.pageRef.current;
     if (el && !this.hadPre) { el.style.opacity = '0'; el.style.transform = 'translateY(14px)'; requestAnimationFrame(() => requestAnimationFrame(() => { el.style.opacity = '1'; el.style.transform = 'none'; })); }
   }
-  componentDidUpdate(pp, ps) { if (pp.palette !== this.props.palette || pp.background !== this.props.background || pp.typography !== this.props.typography) this.applyPalette(); }
-  componentWillUnmount() { window.removeEventListener('scroll', this.onScrollTrack); document.removeEventListener('click', this.onLinkClick, true); window.removeEventListener('hashchange', this.onHash); window.removeEventListener('resize', this.fitHero); if (this.ro) this.ro.disconnect(); clearInterval(this.poll); clearInterval(this.qt); clearTimeout(this.t); }
+  componentDidUpdate(pp, ps) { if (!ps || ps.menuOpen !== this.state.menuOpen) this.syncMenu(); if (pp.palette !== this.props.palette || pp.background !== this.props.background || pp.typography !== this.props.typography) this.applyPalette(); }
+  componentWillUnmount() { window.removeEventListener('scroll', this.onScrollTrack); document.removeEventListener('click', this.onLinkClick, true); window.removeEventListener('hashchange', this.onHash); window.removeEventListener('resize', this.fitHero); document.removeEventListener('keydown', this.bxKey); window.removeEventListener('resize', this.bxOnResize); window.removeEventListener('pagehide', this.bxPageHide); window.removeEventListener('pageshow', this.bxPageShow); document.removeEventListener('keydown', this.onMenuKey); document.removeEventListener('pointerdown', this.onMenuOutside, true); document.removeEventListener('focusin', this.onMenuOutside); document.removeEventListener('click', this.onMenuSwallow, true); this.bxStop(); if (this.ro) this.ro.disconnect(); clearInterval(this.poll); clearInterval(this.qt); clearTimeout(this.t); }
+  // ── Expanded book view (homepage gallery) ──────────────────────────────
+  // Shared-element transition. On open, the gallery thumbnail's on-screen box
+  // (and its crop) and the cover's box in the expanded view are measured. A
+  // fixed-position frame holding the cover image is animated from the first
+  // box to the second: its position and size change together with the image's
+  // crop (object-fit: cover + object-position), so the picture never stretches
+  // and starts exactly as the visitor saw it. Closing runs the same path back.
+  bx = { phase: 'closed', anims: [] };
+  bxThumbs = {};
+  _bxRefFns = {};
+  _bxOpenFns = {};
+  _bxIgSlots = {};
+  bxLayerRef = React.createRef(); bxBackdropRef = React.createRef(); bxPanelRef = React.createRef();
+  bxDlgRef = React.createRef(); bxCoverRef = React.createRef(); bxTextRef = React.createRef(); bxCloseRef = React.createRef();
+  bxRefFor = (slug) => this._bxRefFns[slug] || (this._bxRefFns[slug] = (el) => { if (el) this.bxThumbs[slug] = el; else if (this.bxThumbs[slug]) delete this.bxThumbs[slug]; });
+  bxOpenFor = (slug) => this._bxOpenFns[slug] || (this._bxOpenFns[slug] = (e) => {
+    if (!e || e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    this.bxOpen(slug, e.currentTarget);
+  });
+  bxReduce() { try { return window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) { return false; } }
+  bxWide() { try { return window.matchMedia('(min-width: 821px)').matches; } catch (e) { return window.innerWidth > 820; } }
+  // Motion settings. Desktop is slower and more deliberate; phones keep the
+  // shorter, gentle ease-in-out timings.
+  bxTiming(open) {
+    if (this.bxWide()) return open
+      ? { fly: 860, ease: 'cubic-bezier(.6,.02,.18,1)', bg: 560, textDelay: 470, text: 620, step: 60, closeDelay: 520 }
+      : { fly: 800, ease: 'cubic-bezier(.55,.04,.22,1)', bg: 560, bgDelay: 180, text: 220 };
+    return open
+      ? { fly: 640, ease: 'cubic-bezier(.45,.05,.2,1)', bg: 440, textDelay: 380, text: 520, step: 45, closeDelay: 420 }
+      : { fly: 580, ease: 'cubic-bezier(.45,.05,.25,1)', bg: 420, bgDelay: 140, text: 200 };
+  }
+  bxWarm = () => {
+    if (window.BOOK_DETAILS) return Promise.resolve();
+    if (this._bxLoading) return this._bxLoading;
+    this._bxLoading = new Promise((ok) => {
+      const s = document.createElement('script');
+      s.src = 'book-details.js'; s.async = true;
+      s.onload = () => { ok(); this.setState({ bxReady: true }); };
+      s.onerror = () => { this._bxLoading = null; s.remove(); ok(); };
+      document.head.appendChild(s);
+    });
+    return this._bxLoading;
+  };
+  bxWheel = (e) => { const t = this.bxTextRef.current; if (t && this.bxWide()) t.scrollTop += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? t.clientHeight : 1); };
+  bxHeader() { const r = this.rootRef.current; return r ? r.querySelector(':scope > header') : null; }
+  bxSetTop() {
+    const h = this.bxHeader();
+    const top = h ? Math.max(0, Math.round(h.getBoundingClientRect().bottom)) : 0;
+    document.documentElement.style.setProperty('--bx-top', top + 'px');
+  }
+  bxOnResize = () => { if (this.bx.phase !== 'closed') this.bxSetTop(); };
+  bxLock(on) {
+    const de = document.documentElement, r = this.rootRef.current;
+    if (on) {
+      this.bx.y = window.scrollY;
+      if (window.innerWidth > de.clientWidth) de.style.scrollbarGutter = 'stable';
+      de.style.overflow = 'hidden';
+    } else {
+      de.style.overflow = ''; de.style.scrollbarGutter = '';
+      if (Math.abs(window.scrollY - (this.bx.y || 0)) > 1) this.jump(this.bx.y || 0);
+    }
+    if (r) [...r.children].forEach(el => { if (/^(HEADER|MAIN|FOOTER)$/.test(el.tagName)) { if (on) el.setAttribute('inert', ''); else el.removeAttribute('inert'); } });
+  }
+  // Snapshot of how an image is drawn right now: box, crop position, shadow.
+  bxShot(img, box) {
+    const r = (box || img).getBoundingClientRect(), cs = getComputedStyle(img), bs = getComputedStyle(box || img);
+    const m = /^matrix\(([^,]+)/.exec(cs.transform || '');
+    return { left: r.left, top: r.top, width: r.width, height: r.height, pos: cs.objectPosition || '50% 50%', zoom: m ? parseFloat(m[1]) || 1 : 1, shadow: bs.boxShadow || 'none' };
+  }
+  bxFrame(A) { return { left: A.left + 'px', top: A.top + 'px', width: A.width + 'px', height: A.height + 'px', boxShadow: A.shadow }; }
+  bxFlyer(A, src) {
+    const f = document.createElement('div');
+    f.className = 'bx-flyer'; f.setAttribute('aria-hidden', 'true');
+    Object.assign(f.style, this.bxFrame(A));
+    const i = document.createElement('img');
+    i.alt = ''; i.decoding = 'sync'; i.src = src; Object.assign(i.style, this.bxCrop(A));
+    f.appendChild(i); f._img = i;
+    document.body.appendChild(f);
+    return f;
+  }
+  // The visible crop: which part of the image shows (object-position) and how
+  // far it is zoomed in around that point (scale with the same origin).
+  bxCrop(A) { return { objectPosition: A.pos, transformOrigin: A.pos, transform: 'scale(' + A.zoom + ')' }; }
+  bxFly(f, A, B, t) {
+    return [
+      f.animate([this.bxFrame(A), this.bxFrame(B)], { duration: t.fly, easing: t.ease, fill: 'both' }),
+      f._img.animate([this.bxCrop(A), this.bxCrop(B)], { duration: t.fly, easing: t.ease, fill: 'both' })
+    ];
+  }
+  bxTextItems() {
+    const t = this.bxTextRef.current; if (!t) return [];
+    const head = t.querySelector('[data-bx=head]');
+    return [...(head ? head.children : []), ...[...t.children].filter(c => c !== head)];
+  }
+  bxStop() { (this.bx.anims || []).forEach(a => { try { a.cancel(); } catch (e) {} }); this.bx.anims = []; if (this.bx.flyer) { this.bx.flyer.remove(); this.bx.flyer = null; } }
+  async bxOpen(slug, trigger) {
+    if (this.bx.phase !== 'closed') return;
+    this.bx = { phase: 'opening', slug, trigger, anims: [], flyer: null };
+    // The crop position for the large view lives in book-details.js; it is
+    // normally loaded already (on hover/idle). Wait a moment for it if not.
+    if (!window.BOOK_DETAILS) await Promise.race([this.bxWarm(), new Promise(r => setTimeout(r, 450))]);
+    if (this.bx.slug !== slug || this.bx.phase !== 'opening') return;
+    this.bxSetTop();
+    this.bxLock(true);
+    this.setState({ bxSlug: slug, menuOpen: false }, () => this.bxIn());
+  }
+  bxIn() {
+    const b = this.bx, dlg = this.bxDlgRef.current, cover = this.bxCoverRef.current, text = this.bxTextRef.current;
+    if (!dlg || !cover) return;
+    this.bxSetTop();
+    const wide = this.bxWide(), focusEl = wide && text ? text : dlg;
+    dlg.tabIndex = -1; if (text) text.tabIndex = -1;
+    dlg.scrollTop = 0; if (text) text.scrollTop = 0;
+    try { focusEl.focus({ preventScroll: true }); } catch (e) { focusEl.focus(); }
+    const thumb = this.bxThumbs[b.slug];
+    const small = thumb && (thumb.currentSrc || thumb.src);
+    if (small) cover.style.backgroundImage = 'url("' + small.replace(/"/g, '%22') + '")';
+    const done = () => { if (this.bx === b && b.phase === 'opening') { this.bxStop(); cover.style.opacity = ''; b.phase = 'open'; if (this.bxLayerRef.current) this.bxLayerRef.current.setAttribute('data-settled', ''); } };
+    const layer = this.bxLayerRef.current;
+    if (this.bxReduce() || !thumb || !cover.animate || !layer) {
+      if (layer && layer.animate && this.bxReduce()) { const a = layer.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 160, easing: 'linear' }); b.anims = [a]; a.onfinish = done; }
+      else done();
+      return;
+    }
+    const t = this.bxTiming(true);
+    const A = this.bxShot(thumb), B = this.bxShot(cover);
+    const big = cover.complete && cover.naturalWidth ? cover.currentSrc : small;
+    const fly = b.flyer = this.bxFlyer(A, big);
+    cover.style.opacity = '0';
+    thumb.style.visibility = 'hidden';
+    const anims = this.bxFly(fly, A, B, t);
+    const main = anims[0];
+    anims.push(this.bxBackdropRef.current.animate([{ opacity: 0 }, { opacity: 1 }], { duration: t.bg, easing: 'cubic-bezier(.3,.5,.3,1)', fill: 'both' }));
+    anims.push(this.bxPanelRef.current.animate([{ opacity: 0 }, { opacity: 1 }], { duration: t.bg, delay: 80, easing: 'cubic-bezier(.3,.5,.3,1)', fill: 'both' }));
+    anims.push(this.bxCloseRef.current.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320, delay: t.closeDelay, easing: 'ease-out', fill: 'both' }));
+    this.bxTextItems().forEach((el, i) => anims.push(el.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }], { duration: t.text, delay: t.textDelay + Math.min(i, 7) * t.step, easing: 'cubic-bezier(.22,.72,.16,1)', fill: 'both' })));
+    b.anims = anims;
+    main.onfinish = () => { if (this.bx !== b || b.phase !== 'opening') return; cover.style.opacity = ''; if (b.flyer) { b.flyer.remove(); b.flyer = null; } };
+    Promise.all(anims.map(a => a.finished)).then(done, () => {});
+  }
+  // Close at once, without animation. Used when the page is left (e.g. for a
+  // book page) so that Back, which restores the page from the browser's
+  // back-forward cache, shows the normal homepage at the same scroll position.
+  bxReset = () => {
+    const b = this.bx;
+    if (b.phase === 'closed' && !this.state.bxSlug) return;
+    this.bxStop();
+    const thumb = this.bxThumbs[b.slug]; if (thumb) thumb.style.visibility = '';
+    const cover = this.bxCoverRef.current; if (cover) cover.style.opacity = '';
+    this.bx = { phase: 'closed', anims: [], y: b.y };
+    const apply = () => this.setState({ bxSlug: null, bxPlay: {} });
+    try { (window.ReactDOM && ReactDOM.flushSync ? ReactDOM.flushSync : (f) => f())(apply); } catch (e) { apply(); }
+    this.bxLock(false);
+    const tr = b.trigger;
+    if (tr && tr.isConnected) { try { tr.focus({ preventScroll: true }); } catch (e) {} }
+  };
+  bxIsOpen() { return this.bx.phase !== 'closed' || !!this.state.bxSlug; }
+  bxPageHide = () => {
+    if (this.bxIsOpen()) this.bxReset();
+    if (this.state.menuOpen) { const f = () => this.setState({ menuOpen: false }); try { (window.ReactDOM && ReactDOM.flushSync ? ReactDOM.flushSync : (g) => g())(f); } catch (e) { f(); } }
+  };
+  bxPageShow = (e) => { if (e && e.persisted && this.bxIsOpen()) this.bxReset(); };
+  bxClose = () => {
+    const b = this.bx;
+    if (b.phase !== 'opening' && b.phase !== 'open') return;
+    const cover = this.bxCoverRef.current, thumb = this.bxThumbs[b.slug], layer = this.bxLayerRef.current;
+    if (!cover) { if (b.phase === 'opening' && !layer) this.bx = { phase: 'closed', anims: [] }; return; }
+    const op = (r) => r.current ? parseFloat(getComputedStyle(r.current).opacity) : 1;
+    const ob = op(this.bxBackdropRef), opn = op(this.bxPanelRef), oc = op(this.bxCloseRef);
+    const items = this.bxTextItems(), oi = items.map(el => parseFloat(getComputedStyle(el).opacity));
+    // Where the picture is right now — mid-flight if the visitor closes early.
+    const A = b.flyer ? this.bxShot(b.flyer._img, b.flyer) : this.bxShot(cover);
+    const src = b.flyer ? b.flyer._img.src : (cover.currentSrc || cover.src);
+    this.bxStop();
+    b.phase = 'closing';
+    if (layer) layer.removeAttribute('data-settled');
+    const finish = () => {
+      if (this.bx !== b) return;
+      if (b.flyer) { b.flyer.remove(); b.flyer = null; }
+      if (thumb) thumb.style.visibility = '';
+      this.bx = { phase: 'closed', anims: [], y: b.y };
+      this.setState({ bxSlug: null, bxPlay: {} }, () => {
+        this.bxLock(false);
+        const tr = b.trigger;
+        if (tr && tr.isConnected) { try { tr.focus({ preventScroll: true }); } catch (e) { tr.focus(); } }
+      });
+    };
+    if (this.bxReduce() || !thumb || !cover.animate) {
+      if (layer && layer.animate && this.bxReduce()) { const a = layer.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, easing: 'linear', fill: 'both' }); b.anims = [a]; a.onfinish = finish; }
+      else finish();
+      return;
+    }
+    const t = this.bxTiming(false);
+    const B = this.bxShot(thumb);
+    const fly = b.flyer = this.bxFlyer(A, src);
+    cover.style.opacity = '0';
+    const anims = this.bxFly(fly, A, B, t);
+    anims.push(this.bxBackdropRef.current.animate([{ opacity: ob }, { opacity: 0 }], { duration: t.bg, delay: t.bgDelay, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'both' }));
+    anims.push(this.bxPanelRef.current.animate([{ opacity: opn }, { opacity: 0 }], { duration: t.bg - 40, delay: 60, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'both' }));
+    anims.push(this.bxCloseRef.current.animate([{ opacity: oc }, { opacity: 0 }], { duration: 160, easing: 'ease-in', fill: 'both' }));
+    items.forEach((el, i) => anims.push(el.animate([{ opacity: oi[i] }, { opacity: 0 }], { duration: t.text, easing: 'ease-in', fill: 'both' })));
+    b.anims = anims;
+    Promise.all(anims.map(a => a.finished)).then(finish, () => {});
+  };
+  bxKey = (e) => {
+    if (this.bx.phase === 'closed' || this.bx.phase === 'closing') return;
+    if (e.key === 'Escape' || e.key === 'Esc') { e.preventDefault(); this.bxClose(); return; }
+    if (e.key !== 'Tab') return;
+    const dlg = this.bxDlgRef.current; if (!dlg) return;
+    const f = [...dlg.querySelectorAll('a[href],button:not([disabled]),iframe,input,select,textarea,[tabindex]:not([tabindex="-1"])')].filter(el => el.getClientRects().length);
+    if (!f.length) { e.preventDefault(); return; }
+    const first = f[0], last = f[f.length - 1], act = document.activeElement;
+    if (e.shiftKey && (act === first || act === dlg || !dlg.contains(act))) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && (act === last || !dlg.contains(act))) { e.preventDefault(); first.focus(); }
+  };
+  bxLoadScript(src, cb) {
+    if (document.querySelector('script[data-bx-src="' + src + '"]')) { cb(); return; }
+    const s = document.createElement('script'); s.async = true; s.src = src; s.setAttribute('data-bx-src', src); s.onload = cb;
+    document.body.appendChild(s);
+  }
+  bxIgShow(key, url) {
+    const slot = this._bxIgSlots[key]; if (!slot) return;
+    const q = document.createElement('blockquote');
+    q.className = 'instagram-media'; q.setAttribute('data-instgrm-permalink', url); q.setAttribute('data-instgrm-version', '14');
+    q.style.cssText = 'margin:0 auto;max-width:540px;width:100%;background:#fff;border:0';
+    const a = document.createElement('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'مشاهده در اینستاگرام';
+    q.appendChild(a); slot.replaceChildren(q);
+    slot.tabIndex = -1; try { slot.focus({ preventScroll: true }); } catch (e) {}
+    this.bxLoadScript('https://www.instagram.com/embed.js', () => { try { window.instgrm && window.instgrm.Embeds.process(); } catch (e) {} });
+  }
+  bxDetail(b) {
+    const all = window.BOOK_DETAILS, d = all && all[b.slug];
+    const play = this.state.bxPlay || {};
+    let firstP = true;
+    const blocks = ((d && d.blocks) || []).map((bl, k) => {
+      const t = bl.type || 'p', key = b.slug + ':' + k, on = !!play[key];
+      const lede = t === 'p' && firstP; if (t === 'p') firstP = false;
+      const o = { isLede: lede, isP: t === 'p' && !lede, isH: t === 'h', isQuote: t === 'quote', isImage: t === 'image', isYouTube: t === 'youtube', isInstagram: t === 'instagram', text: bl.text || '', cite: bl.cite || '', caption: bl.caption || '', src: bl.src || '', width: bl.width, height: bl.height, alt: bl.alt || '' };
+      if (o.isYouTube) Object.assign(o, { ytIdle: !on, ytOn: on, ytThumb: 'https://i.ytimg.com/vi/' + bl.id + '/hqdefault.jpg', ytSrc: 'https://www.youtube-nocookie.com/embed/' + bl.id + '?autoplay=1&rel=0', ytTitle: bl.title || 'ویدئو', ytLabel: 'پخش ویدئو' + (bl.title ? ': ' + bl.title : ''), play: () => this.setState(s => ({ bxPlay: { ...(s.bxPlay || {}), [key]: true } })) });
+      if (o.isInstagram) Object.assign(o, { igUrl: bl.url || '', igIdle: !on, igRef: (el) => { if (el) this._bxIgSlots[key] = el; else delete this._bxIgSlots[key]; }, igLoad: () => this.setState(s => ({ bxPlay: { ...(s.bxPlay || {}), [key]: true } }), () => this.bxIgShow(key, bl.url)) });
+      return o;
+    });
+    const pos = (v, dflt) => (typeof v === 'string' && /^\s*-?[\d.]+%\s+-?[\d.]+%\s*$/.test(v)) ? v.trim() : dflt;
+    const focus = pos(d && d.focus, '50% 35%');
+    const mob = (d && d.mobile) || {};
+    const mfocus = pos(mob.focus, '50% 50%');
+    const mzoom = Math.min(3, Math.max(1, Number(mob.zoom) || 1));
+    return {
+      title: b.title, subtitle: b.subtitle || '', authorLine: b.author ? (/^به کوشش/.test(b.author) ? b.author : 'نوشتهٔ ' + b.author) : '', authorName: b.author || '',
+      href: b.href, cover: b.cover, coverSet: b.coverSet, cw: b.cw, ch: b.ch, ar: (b.cw / b.ch).toFixed(4), focus, mfocus, mzoom,
+      blocks, loading: !d, isPlaceholder: !!(d && d.placeholder), placeholderNote: (d && d.placeholderNote) || ''
+    };
+  }
   fa(n) { return String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]); }
   joinFa(list) { return list.length < 2 ? list.join('') : list.slice(0, -1).join('، ') + ' و ' + list[list.length - 1]; }
   renderVals() {
@@ -940,10 +1448,13 @@ class Component extends DCLogic {
       countLabel: this.fa(books.length) + ' عنوان',
       featured: books[0] ? { ...books[0], buyHref: (books[0].buy[0] || {}).href || '#' } : {},
       others,
+      galleryBooks: ['song-of-the-cell', 'learning-from-experience', 'grasshopper', 'puppets-masks'].map(slug => books.find(b => b.slug === slug)).filter(Boolean).map(b => ({ ...b, open: this.bxOpenFor(b.slug), thumbRef: this.bxRefFor(b.slug) })),
+      bxOpen: !!this.state.bxSlug, bxd: (() => { const sb = this.state.bxSlug && books.find(b => b.slug === this.state.bxSlug); return sb ? this.bxDetail(sb) : { blocks: [] }; })(),
+      bxWarm: this.bxWarm, bxClose: this.bxClose, bxWheel: this.bxWheel, bxLayerRef: this.bxLayerRef, bxBackdropRef: this.bxBackdropRef, bxPanelRef: this.bxPanelRef, bxDlgRef: this.bxDlgRef, bxCoverRef: this.bxCoverRef, bxTextRef: this.bxTextRef, bxCloseRef: this.bxCloseRef,
       homeBooks: books.filter(b => !['they-say-i-say', 'why-leaders-lie', 'future-of-power'].includes(b.slug)),
       homeTexts: texts.slice(0, 3), hasHomeTexts: texts.length > 0,
       textTabs, textCat, catTexts, hasCatTexts: catTexts.length > 0, noCatTexts: catTexts.length === 0, text,
-      isTexts: route.view === 'texts', isText: route.view === 'text', isSessions: route.view === 'sessions', isContact: route.view === 'contact', menuOpen: !!this.state.menuOpen, menuClosed: !this.state.menuOpen, menuExpanded: this.state.menuOpen ? 'true' : 'false', toggleMenu: this.toggleMenu, closeMenu: this.closeMenu,
+      isTexts: route.view === 'texts', isText: route.view === 'text', isSessions: route.view === 'sessions', isContact: route.view === 'contact', menuOpen: !!this.state.menuOpen, menuClosed: !this.state.menuOpen, menuExpanded: this.state.menuOpen ? 'true' : 'false', mnavRef: this.mnavRef, toggleMenu: this.toggleMenu, closeMenu: this.closeMenu,
       sessionGroups, homeSessions, hasHomeSessions: homeSessions.length > 0,
       book, prev: books[(idx - 1 + n) % n] || {}, next: books[(idx + 1) % n] || {}
     };
